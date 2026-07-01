@@ -1,0 +1,163 @@
+"""
+============================================
+  Chatbot About Sajjad Ahmad (Father)
+  Type your question and press Enter.
+  Type 'exit' or 'quit' to stop.
+============================================
+"""
+
+# ✅ 25 Question-Answer pairs about Sajjad Ahmad
+qa_pairs = {
+    "what is your father's name": "My father's name is Sajjad Ahmad.",
+    "what is your father name": "My father's name is Sajjad Ahmad.",
+    "name of your father": "My father's name is Sajjad Ahmad.",
+    "who is sajjad ahmad": "Sajjad Ahmad is my father — a retired school teacher and former Sales Manager at State Life Insurance.",
+
+    "what is your father's profession": "My father is a retired school teacher and also worked as a Sales Manager at State Life Insurance.",
+    "what does your father do": "My father is retired. He was a school teacher and a Sales Manager at State Life Insurance.",
+    "what is sajjad ahmad profession": "Sajjad Ahmad is a retired school teacher and former Sales Manager at State Life Insurance.",
+
+    "how many years did he serve as a teacher": "He served as a school teacher for 30 years.",
+    "how long did he teach": "He taught in schools for 30 years.",
+    "how many years teaching": "My father served as a teacher for 30 years.",
+
+    "how many years did he work at state life": "He worked at State Life Insurance for 30 years.",
+    "how long state life": "He worked at State Life Insurance for 30 years.",
+    "state life years": "My father worked at State Life for 30 years.",
+
+    "what position did he hold at state life": "He worked as a Sales Manager at State Life Insurance.",
+    "what was his post at state life": "His post at State Life was Sales Manager.",
+    "sales manager": "Yes, my father worked as a Sales Manager at State Life Insurance.",
+
+    "did he serve in both fields for 30 years": "Yes, he devoted 30 years to teaching and 30 years to State Life Insurance — giving his best to both professions.",
+    "both fields 30 years": "Yes, he gave 30 years to teaching and 30 years to State Life Insurance.",
+
+    "how is your father's character": "My father is a person of very good character and excellent manners.",
+    "father character": "My father has very good character and is known for his excellent manners.",
+    "father manners": "My father treats everyone with kindness, respect, and good manners.",
+
+    "how did he raise his children": "He raised his children with great hard work, honesty, and dedication.",
+    "how did father raise children": "He raised his children with honesty, hard work, and dedication.",
+
+    "what lesson did he give to his children": "He always encouraged his children to work hard in life.",
+    "what did father teach children": "He taught his children to always work hard and maintain good character.",
+    "father lesson": "My father always taught us to work hard and live with good character.",
+
+    "what is your father's hobby": "My father's hobby is gardening.",
+    "father hobby": "My father's hobby is gardening — he loves it very much.",
+    "does your father like gardening": "Yes, my father loves gardening very much. It is his favorite hobby.",
+    "gardening": "Yes, my father is very passionate about gardening. It is his hobby.",
+
+    "how many siblings does your father have": "My father has 11 siblings in total.",
+    "father siblings": "My father has 11 siblings — 8 brothers and 3 sisters.",
+    "total siblings": "My father has 11 siblings in total.",
+
+    "how many brothers does your father have": "My father has 8 brothers.",
+    "father brothers": "My father has 8 brothers.",
+    "brothers": "My father has 8 brothers.",
+
+    "how many sisters does your father have": "My father has 3 sisters.",
+    "father sisters": "My father has 3 sisters.",
+    "sisters": "My father has 3 sisters.",
+
+    "what is your father's educational qualification": "My father completed his graduation with a B.Ed degree.",
+    "father qualification": "My father has a graduation degree along with a B.Ed.",
+    "father education": "My father completed his graduation and also has a B.Ed degree.",
+
+    "did your father do bed": "Yes, my father completed his B.Ed as part of his educational qualification.",
+    "bed degree": "Yes, my father has a B.Ed degree along with his graduation.",
+
+    "how is your father's relationship with his siblings": "My father has a very good and strong relationship with all his brothers and sisters.",
+    "father relationship siblings": "My father shares a very loving and strong bond with all his brothers and sisters.",
+
+    "how is your father's relationship with his parents": "My father has a very loving and respectful relationship with his parents.",
+    "father parents relationship": "My father has great love and respect for his parents.",
+
+    "how is your father's relationship with his family": "My father has an excellent relationship with his brothers, sisters, and parents.",
+    "father family relationship": "My father has a wonderful and close relationship with his entire family.",
+
+    "is your father a hardworking person": "Yes, my father is a very hardworking and dedicated person.",
+    "is father hardworking": "Yes, my father is extremely hardworking and dedicated in everything he does.",
+    "hardworking": "Yes, my father is very hardworking — he proved it by giving 30 years each to teaching and State Life.",
+
+    "what values did your father teach": "He taught his children the values of hard work, honesty, and good character.",
+    "father values": "My father taught us hard work, honesty, and maintaining good character in life.",
+
+    "is your father retired": "Yes, my father is now retired from both teaching and State Life Insurance.",
+    "father retired": "Yes, my father is retired from both professions — teaching and State Life Insurance.",
+
+    "what makes your father special": "His good character, hard work, dedication to his family, and love for gardening make him special.",
+    "why is father special": "My father is special because of his excellent character, hard work, love for his family, and passion for gardening.",
+
+    "how does your father treat people": "He treats everyone with kindness, respect, and good manners.",
+    "father behavior": "My father treats everyone with great respect, kindness, and good manners.",
+
+    "what is the most important thing your father taught you": "The most important lesson he taught is to always work hard and maintain good character in life.",
+    "most important lesson from father": "My father's most important lesson is: always work hard and keep your character good.",
+    "father advice": "My father always advised us to work hard and live with honesty and good character.",
+}
+
+
+def normalize(text):
+    """Clean and lowercase the input for matching."""
+    text = text.lower().strip()
+    for ch in "?.!,'\"":
+        text = text.replace(ch, "")
+    return text
+
+
+def get_answer(user_input):
+    cleaned = normalize(user_input)
+
+    # 1️⃣ Exact match
+    if cleaned in qa_pairs:
+        return qa_pairs[cleaned]
+
+    # 2️⃣ Check if any key is fully contained in user input
+    for question in qa_pairs:
+        if question in cleaned:
+            return qa_pairs[question]
+
+    # 3️⃣ Keyword matching — count common words
+    best_match = None
+    best_score = 0
+    input_words = set(cleaned.split())
+
+    for question in qa_pairs:
+        question_words = set(question.split())
+        common = question_words.intersection(input_words)
+        score = len(common)
+        if score > best_score:
+            best_score = score
+            best_match = question
+
+    if best_match and best_score >= 2:
+        return qa_pairs[best_match]
+
+    return "❓ Sorry, I don't have information about that. Try asking about Sajjad Ahmad's profession, hobby, family, education, or character."
+
+
+def chat():
+    print("=" * 55)
+    print("  🤖 Chatbot: Ask me about Sajjad Ahmad (Father)")
+    print("  💡 Example: 'What is his hobby?' or 'Is he retired?'")
+    print("  🚪 Type 'exit' or 'quit' to stop")
+    print("=" * 55)
+
+    while True:
+        user_input = input("\n👤 You: ").strip()
+
+        if not user_input:
+            print("🤖 Bot: Please type a question!")
+            continue
+
+        if normalize(user_input) in ["exit", "quit", "bye", "goodbye"]:
+            print("🤖 Bot: Goodbye! Thank you for asking about Sajjad Ahmad. 👋")
+            break
+
+        answer = get_answer(user_input)
+        print(f"🤖 Bot: {answer}")
+
+
+if __name__ == "__main__":
+    chat()
